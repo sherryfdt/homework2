@@ -1,1 +1,214 @@
-新增測試20260106
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherry | 逐浪而居的追海者</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 自訂樣式 */
+        :root {
+            --deep-ocean: #002B5B;
+            --mint-green: #BFFFF0;
+            --pearl-white: #F9F9F9;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 毛玻璃效果 */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero 背景動畫 */
+        .hero-bg {
+            background: linear-gradient(135deg, #002B5B 0%, #004080 50%, #0066CC 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(191,255,240,0.3)"/></svg>');
+            opacity: 0.5;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 卡片懸停效果 */
+        .beach-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .beach-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 43, 91, 0.3);
+        }
+
+        /* 淡入動畫 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 圓形頭像 */
+        .avatar {
+            border: 4px solid #BFFFF0;
+            box-shadow: 0 10px 30px rgba(0, 43, 91, 0.3);
+        }
+
+        /* CTA 按鈕 */
+        .cta-button {
+            background: linear-gradient(135deg, #BFFFF0 0%, #80FFE0 100%);
+            color: #002B5B;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(191, 255, 240, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(191, 255, 240, 0.6);
+        }
+
+        /* 波浪裝飾 */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23BFFFF0" fill-opacity="0.3" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Section 1: Hero Header -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white relative">
+        <div class="wave"></div>
+        <div class="container mx-auto px-6 text-center z-10 fade-in">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-wide">
+                Sherry
+            </h1>
+                <p class="text-2xl md:text-4xl mb-8 font-light" style="color: #BFFFF0;">
+                逐浪而居的追海者
+            </p>
+            <p class="text-lg md:text-xl mb-12 opacity-90 max-w-2xl mx-auto">
+                一位熱愛大海、探索世界的開發者
+            </p>
+            <button id="exploreBtn" class="cta-button px-8 py-4 rounded-full font-semibold text-lg">
+                <i class="fas fa-compass mr-2"></i>探索全球十大海景
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 2: About & Contact -->
+    <section id="about" class="py-20 bg-gradient-to-b to-white" style="background: linear-gradient(to bottom, #F9F9F9, white);">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto glass rounded-3xl p-8 md:p-12 shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <!-- 左側：頭像 -->
+                    <div class="flex-shrink-0 fade-in">
+                        <img 
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&h=200&fit=crop" 
+                            alt="Sherry" 
+                            class="avatar w-48 h-48 rounded-full object-cover"
+                        >
+                    </div>
+                    <!-- 右側：個人資訊 -->
+                    <div class="flex-1 text-center md:text-left fade-in">
+                        <h2 class="text-4xl font-bold mb-6" style="color: #002B5B;">關於 Sherry</h2>
+                        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                            我是一位充滿熱情的全端開發者，專注於創造優雅且功能強大的網頁應用程式。
+                            當我不在寫程式時，我熱愛探索世界各地的美麗海景，從馬爾地夫的碧藍海水到冰島的黑沙灘，
+                            每一處都讓我感受到大自然的壯麗與美好。
+                        </p>
+                        <div class="flex flex-wrap gap-6 justify-center md:justify-start mt-8">
+                            <a href="mailto:sherry@example.com" class="flex items-center gap-2 transition-colors" style="color: #002B5B;" onmouseover="this.style.color='#BFFFF0'" onmouseout="this.style.color='#002B5B'">
+                                <i class="fas fa-envelope text-2xl"></i>
+                                <span>sherry@example.com</span>
+                            </a>
+                            <a href="tel:+886912345678" class="flex items-center gap-2 transition-colors" style="color: #002B5B;" onmouseover="this.style.color='#BFFFF0'" onmouseout="this.style.color='#002B5B'">
+                                <i class="fas fa-phone text-2xl"></i>
+                                <span>+886-912-345-678</span>
+                            </a>
+                        </div>
+                        <div class="flex gap-4 justify-center md:justify-start mt-6">
+                            <a href="#" class="w-12 h-12 rounded-full text-white flex items-center justify-center transition-all" style="background-color: #002B5B;" onmouseover="this.style.backgroundColor='#BFFFF0'; this.style.color='#002B5B';" onmouseout="this.style.backgroundColor='#002B5B'; this.style.color='white';">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full text-white flex items-center justify-center transition-all" style="background-color: #002B5B;" onmouseover="this.style.backgroundColor='#BFFFF0'; this.style.color='#002B5B';" onmouseout="this.style.backgroundColor='#002B5B'; this.style.color='white';">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full text-white flex items-center justify-center transition-all" style="background-color: #002B5B;" onmouseover="this.style.backgroundColor='#BFFFF0'; this.style.color='#002B5B';" onmouseout="this.style.backgroundColor='#002B5B'; this.style.color='white';">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Ocean Top 10 -->
+    <section id="ocean-top10" class="py-20 bg-gradient-to-b from-white" style="background: linear-gradient(to bottom, white, #F9F9F9);">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-4" style="color: #002B5B;">全球十大海景</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    探索世界最令人驚嘆的海景勝地，每一處都是大自然的傑作
+                </p>
+            </div>
+            <!-- 海景卡片容器 -->
+            <div id="beachContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- 卡片將由 TypeScript 動態生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white py-8" style="background-color: #002B5B;">
+        <div class="container mx-auto px-6 text-center">
+            <p style="color: #BFFFF0;">© 2024 Sherry | 逐浪而居的追海者</p>
+        </div>
+    </footer>
+
+    <!-- 載入 TypeScript 編譯後的 JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
